@@ -40,9 +40,9 @@
         }
       },
       "table": "03024: Export of salmon, fish-farm bred, by commodity group, contents and week",
-      "updated": "2026-12-16T07:00:00Z",
-      "bytes": 80359,
-      "sha256": "5c80908f16140bf88c9c5f96bb53af27a0d9bed3799aa511ffcbd774676870f8"
+      "updated": "2026-12-23T07:00:00Z",
+      "bytes": 80416,
+      "sha256": "c640636444caf350af27ebbd81a69f40a88bd92e51a457bcf67655ddac277474"
     },
     {
       "name": "cpi.json",

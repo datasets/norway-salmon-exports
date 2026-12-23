@@ -1,0 +1,869 @@
+{
+  "name": "norway-salmon-exports",
+  "title": "Norway Salmon Exports: Weekly Price and Weight",
+  "description": "Price per kilo and weight of the farmed salmon Norway exports, every week since 2000. It sold 1.1 million tonnes of whole fresh salmon in 2025, four times as much as in 2000, at two and a half times the price before inflation.",
+  "keywords": [
+    "norway salmon exports",
+    "salmon price per kg",
+    "weekly salmon price",
+    "norwegian salmon price history",
+    "farmed atlantic salmon price",
+    "salmon export volume",
+    "fresh salmon price nok",
+    "laksepris"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.ssb.no/en/diverse/lisens"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Norway, table 03024: Export of salmon",
+      "path": "https://www.ssb.no/en/statbank/table/03024"
+    },
+    {
+      "title": "Statistics Norway, table 14701: Consumer price index",
+      "path": "https://www.ssb.no/en/statbank/table/14701"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 28,
+    "gate": {
+      "minRows": 1406,
+      "key": [
+        "week"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "week_start",
+      "resources": {
+        "data/yearly.csv": {
+          "minRows": 27,
+          "key": [
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/weekly.csv",
+      "name": "weekly",
+      "title": "Salmon exports by week",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week"
+        ],
+        "fields": [
+          {
+            "name": "week",
+            "type": "string",
+            "description": "ISO week, for example 2026-W50.",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{4}-W[0-9]{2}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year the ISO week belongs to. It can differ from the calendar year for a few days around New Year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "week_number",
+            "type": "integer",
+            "description": "Number of the week in the year, 1 to 53.",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 53
+            }
+          },
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday the week starts on.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "week_end",
+            "type": "date",
+            "description": "Sunday the week ends on.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "fresh_tonnes",
+            "type": "integer",
+            "description": "Fresh or chilled whole farmed salmon exported. Tonnes, net weight.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fresh_price_nok_per_kg",
+            "type": "number",
+            "description": "Average export price of fresh salmon that week. Norwegian kroner per kilo, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "frozen_tonnes",
+            "type": "integer",
+            "description": "Frozen whole farmed salmon exported. Tonnes, net weight.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "frozen_price_nok_per_kg",
+            "type": "number",
+            "description": "Average export price of frozen salmon that week. Norwegian kroner per kilo, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "export_value_million_nok",
+            "type": "number",
+            "description": "Value of the fresh and frozen salmon exported: weight times price. Million Norwegian kroner, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Salmon exports by year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year, made up of whole ISO weeks.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "weeks",
+            "type": "integer",
+            "description": "Number of weeks with figures.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 53
+            }
+          },
+          {
+            "name": "full_year",
+            "type": "boolean",
+            "description": "True when every week of the year is in; false for the year in progress."
+          },
+          {
+            "name": "fresh_tonnes",
+            "type": "integer",
+            "description": "Fresh or chilled whole farmed salmon exported. Tonnes, net weight.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fresh_price_nok_per_kg",
+            "type": "number",
+            "description": "Average price of fresh salmon over the year, weighted by weight. Norwegian kroner per kilo, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "frozen_tonnes",
+            "type": "integer",
+            "description": "Frozen whole farmed salmon exported. Tonnes, net weight.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "frozen_price_nok_per_kg",
+            "type": "number",
+            "description": "Average price of frozen salmon over the year, weighted by weight. Norwegian kroner per kilo, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "export_value_million_nok",
+            "type": "integer",
+            "description": "Value of the fresh and frozen salmon exported. Million Norwegian kroner, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fresh_price_lowest_week",
+            "type": "number",
+            "description": "Lowest weekly price of fresh salmon in the year. Norwegian kroner per kilo.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "lowest_week",
+            "type": "string",
+            "description": "ISO week of the lowest price."
+          },
+          {
+            "name": "fresh_price_highest_week",
+            "type": "number",
+            "description": "Highest weekly price of fresh salmon in the year. Norwegian kroner per kilo.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "highest_week",
+            "type": "string",
+            "description": "ISO week of the highest price."
+          },
+          {
+            "name": "consumer_price_index",
+            "type": "number",
+            "description": "Norway's consumer price index, average for the year, 2025 = 100. Blank until Statistics Norway publishes it in January.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fresh_price_2025_nok_per_kg",
+            "type": "number",
+            "description": "Average price of fresh salmon in 2025 kroner, adjusted with the consumer price index. Norwegian kroner per kilo. Blank for a year in progress.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "export_value_million_2025_nok",
+            "type": "integer",
+            "description": "Value of the fresh and frozen salmon exported, in 2025 kroner. Million Norwegian kroner. Blank for a year in progress.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "weekly-price",
+      "title": "Norwegian salmon hit a record 125 kroner a kilo at New Year 2025, seven times its 2003 low",
+      "description": "Average price per kilo of fresh farmed salmon leaving Norway, each week, not adjusted for inflation. The price first passed 100 kroner in spring 2022, and went past 120 in 2023, 2024 and 2025. From its peak it fell 39% in 13 weeks. Salmon is usually dear around New Year and in spring, and cheapest in late summer.",
+      "resources": [
+        "weekly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "'f'",
+            "as": "s"
+          },
+          {
+            "filter": {
+              "field": "s",
+              "oneOf": [
+                "f"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.fresh_price_nok_per_kg) && datum.fresh_price_nok_per_kg !== ''"
+          },
+          {
+            "calculate": "toDate(datum.week_start)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.fresh_price_nok_per_kg) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.s === 'f' ? 'Fresh salmon' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Fresh salmon' ? 0 : 0",
+            "as": "ldy"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "%Y"
+            },
+            "scale": {
+              "nice": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 140
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Fresh salmon"
+                  ],
+                  "range": [
+                    "#111827"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "week_start",
+                  "type": "nominal",
+                  "title": "Week starting"
+                },
+                {
+                  "field": "v",
+                  "title": "Kroner per kilo",
+                  "format": ",.2f"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "2024-10-10",
+                  "v": 125.36,
+                  "t": "125 at New Year 2025"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "calculate": "toDate(datum.x)",
+                "as": "x"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 140
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "2003-07-07",
+                  "v": 17.46,
+                  "t": "17 in July 2003"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "calculate": "toDate(datum.x)",
+                "as": "x"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 140
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "yearly-weight",
+      "title": "Norway's fresh salmon exports passed 1.2 million tonnes in 2026, over four times the 2000 total",
+      "description": "Weight of fresh farmed salmon sent abroad each year. By mid-December 2026 the total was already about 100,000 tonnes above the whole of 2025, the previous record. Exports tripled by 2012, grew slowly for a decade, then jumped in 2025 and 2026. These are whole fish: fillets are counted separately.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "toNumber(datum.weeks) >= 50"
+          },
+          {
+            "calculate": "toNumber(datum.fresh_tonnes) / 1e6",
+            "as": "v"
+          },
+          {
+            "calculate": "'' + datum.year",
+            "as": "y"
+          },
+          {
+            "calculate": "indexof([2000, 2012, 2021, 2026], toNumber(datum.year)) >= 0 ? format(datum.v, '.2f') : ''",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "labelExpr": "toNumber(datum.value) % 5 == 0 || toNumber(datum.value) == 2026 ? datum.value : ''",
+              "labelOverlap": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Million tonnes",
+            "scale": {
+              "domainMax": 1.4
+            },
+            "axis": {
+              "grid": false,
+              "tickCount": 7,
+              "format": ".1f"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "toNumber(datum.year) == 2026",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "y",
+                  "type": "nominal",
+                  "title": "Year"
+                },
+                {
+                  "field": "v",
+                  "title": "Million tonnes",
+                  "format": ".2f"
+                },
+                {
+                  "field": "weeks",
+                  "title": "Weeks counted"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "real-price",
+      "title": "After inflation, Norwegian salmon cost 38% more in 2025 than in 2000, and no more than in 2016",
+      "description": "Average price of fresh farmed salmon for the year. The dark line is in 2025 kroner, using Norway's consumer price index: 58 kroner a kilo in 2000, a low of 36 in 2003, a peak of 98 in 2023 and 80 in 2025, the same as in 2016. The grey line is the price at the time, which rose from 32 to 80 kroner.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "fold": [
+              "fresh_price_2025_nok_per_kg",
+              "fresh_price_nok_per_kg"
+            ],
+            "as": [
+              "series",
+              "val"
+            ]
+          },
+          {
+            "filter": {
+              "field": "series",
+              "oneOf": [
+                "fresh_price_2025_nok_per_kg",
+                "fresh_price_nok_per_kg"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.consumer_price_index) && datum.consumer_price_index !== ''"
+          },
+          {
+            "filter": "isValid(datum.val) && datum.val !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.val) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.series === 'fresh_price_2025_nok_per_kg' ? 'In 2025 kroner' : datum.series === 'fresh_price_nok_per_kg' ? 'At the time' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'In 2025 kroner' ? -8 : datum.lab === 'At the time' ? 10 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 110
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "In 2025 kroner",
+                    "At the time"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Kroner per kilo",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 110
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "In 2025 kroner",
+                    "At the time"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Kroner per kilo",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 110
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "In 2025 kroner",
+                    "At the time"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

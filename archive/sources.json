@@ -1,0 +1,90 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "salmon.json",
+      "url": "https://data.ssb.no/api/v0/en/table/03024",
+      "query": {
+        "query": [
+          {
+            "code": "VareGrupper2",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "table": "03024: Export of salmon, fish-farm bred, by commodity group, contents and week",
+      "updated": "2026-12-16T07:00:00Z",
+      "bytes": 80359,
+      "sha256": "5c80908f16140bf88c9c5f96bb53af27a0d9bed3799aa511ffcbd774676870f8"
+    },
+    {
+      "name": "cpi.json",
+      "url": "https://data.ssb.no/api/v0/en/table/14701",
+      "query": {
+        "query": [
+          {
+            "code": "VareTjenesteGrp",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "00"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "KpiAar"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "table": "14701: Consumer price index, by goods and services, contents and year",
+      "updated": "2026-02-10T07:00:00Z",
+      "bytes": 3594,
+      "sha256": "852215b9d24a08296e4276cf7366f3f6a449b626b47986a61fb30ef25897953b"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-30",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
   "files": [
     {
@@ -40,9 +40,9 @@
         }
       },
       "table": "03024: Export of salmon, fish-farm bred, by commodity group, contents and week",
-      "updated": "2026-12-23T07:00:00Z",
-      "bytes": 80416,
-      "sha256": "c640636444caf350af27ebbd81a69f40a88bd92e51a457bcf67655ddac277474"
+      "updated": "2026-12-30T07:00:00Z",
+      "bytes": 80473,
+      "sha256": "4d25a80e11cbc7fc0940277bf012ad4fac77bf61080516ce5004ce7068de0a38"
     },
     {
       "name": "cpi.json",
